@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="周囲で流れているクラシック音楽をマイクで読み取り、曲名とアーティスト名を表示するアプリ">
+  <title>Classic Ear｜クラシック音楽認識</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="hero">
+      <p class="eyebrow">CLASSICAL MUSIC RECOGNITION</p>
+      <h1>Classic Ear</h1>
+      <p class="subtitle">流れている名曲を、耳で読み取る</p>
+    </header>
+
+    <section class="panel main-panel">
+      <div id="listenArea" class="listen-area">
+        <div class="ripple" aria-hidden="true"><span></span><span></span><span></span></div>
+        <button id="recordButton" class="record-button" type="button" aria-describedby="statusText">
+          <span class="button-icon" aria-hidden="true">♪</span>
+          <span id="recordButtonText">音楽を聞き取る</span>
+        </button>
+        <div class="waveform" aria-hidden="true">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+        <p id="statusText" class="status" aria-live="polite">ボタンを押して、音楽の近くで10秒ほど聞かせてください</p>
+        <p id="countdown" class="countdown" hidden></p>
+      </div>
+
+      <div class="divider"><span>または</span></div>
+
+      <label class="upload-box" for="audioFile">
+        <strong>音声ファイルから認識</strong>
+        <span>MP3・WAV・M4Aなどを選択</span>
+        <input id="audioFile" type="file" accept="audio/*">
+      </label>
+      <p class="note">初期設定ではAudDの公開testトークンを使います（1日10回程度の制限があります）。</p>
+    </section>
+
+    <section id="resultPanel" class="panel result" hidden aria-live="polite">
+      <p class="eyebrow">RECOGNIZED</p>
+      <h2 id="resultTitle"></h2>
+      <p id="resultArtist" class="artist"></p>
+      <dl class="meta">
+        <div><dt>アルバム</dt><dd id="resultAlbum">—</dd></div>
+        <div><dt>発売日</dt><dd id="resultRelease">—</dd></div>
+        <div><dt>認識時刻</dt><dd id="resultTime">—</dd></div>
+      </dl>
+      <div id="resultLinks" class="links"></div>
+    </section>
+
+    <section id="messagePanel" class="panel message" hidden aria-live="polite"></section>
+
+    <section class="panel">
+      <div class="section-head">
+        <h2>認識履歴</h2>
+        <button id="clearHistoryButton" class="small-button" type="button">履歴を消す</button>
+      </div>
+      <div id="historyList" class="history"></div>
+      <p id="emptyHistory" class="empty">まだ履歴はありません。</p>
+    </section>
+
+    <section class="panel settings">
+      <h2>API設定</h2>
+      <p>AudDのAPIトークンを入力すると、このブラウザのlocalStorageに保存されます。空欄で保存すると公開testトークンに戻ります。</p>
+      <label for="tokenInput">AudD APIトークン</label>
+      <div class="token-row">
+        <input id="tokenInput" type="password" autocomplete="off" placeholder="test（公開テスト用）">
+        <button id="saveTokenButton" class="small-button gold" type="button">保存</button>
+      </div>
+      <p id="tokenStatus" class="note"></p>
+      <p class="note">トークンは <a href="https://dashboard.audd.io/" target="_blank" rel="noopener">dashboard.audd.io</a> で取得できます。新規アカウントには無料トライアルがあります。</p>
+    </section>
+
+    <footer>マイク利用にはHTTPSまたはlocalhostが必要です。</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
